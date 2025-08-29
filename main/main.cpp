@@ -169,19 +169,16 @@ void OptimizedReadingFromConsoleTask(void* parameter)
 void RecievingFromMemory(void *parameter)
 {
      for (;;) {
-        // czeka w nieskończoność, aż Task1 go "obudzi"
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-        // .. tu robota Task2 po zakończeniu Task1 ..
+
         //ESP_LOGI("TASK2", "odpalony po TASK1");
         char *s = NULL;
         xQueueReceive(q_lines, &s, portMAX_DELAY);
         ESP_LOGI("TASK2", "got: %s", s);
         free(s);
 
-        // jeśli ma wykonać się tylko raz:
         vTaskDelete(NULL);
-        // (albo znowu wrócić do czekania, jak wyżej)
     }
 }
 
